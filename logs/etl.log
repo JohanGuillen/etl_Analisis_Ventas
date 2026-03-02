@@ -1,0 +1,221 @@
+2026-02-25 20:22:08 | INFO | === ETL Analisis_Ventas: INICIO ===
+2026-02-25 20:22:08 | INFO | Server: JOHAN0901 | DB: Analisis_Ventas
+2026-02-25 20:22:08 | INFO | Conexión OK. DB actual: Analisis_Ventas
+2026-02-25 20:22:08 | INFO | Parte 1 lista. En la Parte 2 hacemos Extract + Transform (pandas).
+2026-02-25 20:22:08 | INFO | === ETL Analisis_Ventas: FIN ===
+2026-02-25 20:29:51 | INFO | === ETL Analisis_Ventas: INICIO ===
+2026-02-25 20:29:51 | INFO | Server: JOHAN0901 | DB: Analisis_Ventas
+2026-02-25 20:29:51 | INFO | Conexión OK. DB actual: Analisis_Ventas
+2026-02-25 20:29:52 | INFO | RAW customers: (5000, 7)
+2026-02-25 20:29:52 | INFO | RAW products: (2000, 5)
+2026-02-25 20:29:52 | INFO | RAW orders: (20000, 4)
+2026-02-25 20:29:52 | INFO | RAW order_details: (60161, 4)
+2026-02-25 20:29:52 | INFO | DIM Countries: (243, 2)
+2026-02-25 20:29:52 | INFO | DIM Cities: (4997, 3)
+2026-02-25 20:29:52 | INFO | DIM Categories: (7, 2)
+2026-02-25 20:29:52 | INFO | DIM OrderStatus: (4, 2)
+2026-02-25 20:29:52 | INFO | SQL Cliente: (5000, 6)
+2026-02-25 20:29:52 | INFO | SQL Producto: (2000, 5)
+2026-02-25 20:29:52 | INFO | SQL Orden: (20000, 4)
+2026-02-25 20:29:52 | INFO | SQL DetalleOrden: (60123, 4)
+2026-02-25 20:29:52 | INFO | === ETL Analisis_Ventas: FIN ===
+2026-02-25 22:20:57 | INFO | === ETL Analisis_Ventas: INICIO ===
+2026-02-25 22:20:57 | INFO | Server: JOHAN0901 | DB: Analisis_Ventas
+2026-02-25 22:20:57 | INFO | Conexión OK. DB actual: Analisis_Ventas
+2026-02-25 22:20:57 | INFO | RAW customers: (5000, 7)
+2026-02-25 22:20:57 | INFO | RAW products: (2000, 5)
+2026-02-25 22:20:57 | INFO | RAW orders: (20000, 4)
+2026-02-25 22:20:57 | INFO | RAW order_details: (60161, 4)
+2026-02-25 22:20:57 | INFO | DIM Countries: (243, 2)
+2026-02-25 22:20:57 | INFO | DIM Cities: (4997, 3)
+2026-02-25 22:20:57 | INFO | DIM Categories: (7, 2)
+2026-02-25 22:20:57 | INFO | DIM OrderStatus: (4, 2)
+2026-02-25 22:20:57 | INFO | SQL Cliente: (5000, 6)
+2026-02-25 22:20:57 | INFO | SQL Producto: (2000, 5)
+2026-02-25 22:20:57 | INFO | SQL Orden: (20000, 4)
+2026-02-25 22:20:57 | INFO | SQL DetalleOrden: (60123, 4)
+2026-02-25 22:20:57 | INFO | Iniciando transacción...
+2026-02-25 22:20:57 | INFO | DELETE FROM dbo.DetalleOrden ...
+2026-02-25 22:20:57 | INFO | DELETE FROM dbo.Orden ...
+2026-02-25 22:20:57 | INFO | DELETE FROM dbo.Producto ...
+2026-02-25 22:20:57 | INFO | DELETE FROM dbo.Cliente ...
+2026-02-25 22:20:57 | INFO | DELETE FROM dbo.Cities ...
+2026-02-25 22:20:57 | INFO | DELETE FROM dbo.Countries ...
+2026-02-25 22:20:57 | INFO | DELETE FROM dbo.Categories ...
+2026-02-25 22:20:57 | INFO | DELETE FROM dbo.OrderStatus ...
+2026-02-25 22:20:57 | INFO | Countries: insertadas 243 filas.
+2026-02-25 22:20:57 | INFO | Cities: insertadas 4997 filas.
+2026-02-25 22:20:57 | INFO | Categories: insertadas 7 filas.
+2026-02-25 22:20:57 | INFO | OrderStatus: insertadas 4 filas.
+2026-02-25 22:20:57 | ERROR | Error en LOAD. Se hizo ROLLBACK: ('Unknown object type numpy.int64 during describe', 'HY000')
+Traceback (most recent call last):
+  File "C:\Users\johan\Desktop\etl_Analisis_Ventas\main.py", line 110, in main
+    insert_customers(conn, customers_sql, logger)
+  File "C:\Users\johan\Desktop\etl_Analisis_Ventas\etl\load.py", line 49, in insert_customers
+    return _bulk_insert(conn, sql, rows, logger, "Cliente")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\johan\Desktop\etl_Analisis_Ventas\etl\load.py", line 81, in _bulk_insert
+    cur.executemany(sql, rows)
+pyodbc.ProgrammingError: ('Unknown object type numpy.int64 during describe', 'HY000')
+2026-02-25 22:20:57 | INFO | === ETL Analisis_Ventas: FIN ===
+2026-02-25 22:50:11 | INFO | === ETL Analisis_Ventas: INICIO ===
+2026-02-25 22:50:11 | INFO | Server: JOHAN0901 | DB: Analisis_Ventas
+2026-02-25 22:50:11 | INFO | Conexión OK. DB actual: Analisis_Ventas
+2026-02-25 22:50:11 | INFO | RAW customers: (5000, 7)
+2026-02-25 22:50:11 | INFO | RAW products: (2000, 5)
+2026-02-25 22:50:11 | INFO | RAW orders: (20000, 4)
+2026-02-25 22:50:11 | INFO | RAW order_details: (60161, 4)
+2026-02-25 22:50:11 | INFO | DIM Countries: (243, 2)
+2026-02-25 22:50:11 | INFO | DIM Cities: (4997, 3)
+2026-02-25 22:50:11 | INFO | DIM Categories: (7, 2)
+2026-02-25 22:50:11 | INFO | DIM OrderStatus: (4, 2)
+2026-02-25 22:50:11 | INFO | SQL Cliente: (5000, 6)
+2026-02-25 22:50:11 | INFO | SQL Producto: (2000, 5)
+2026-02-25 22:50:11 | INFO | SQL Orden: (20000, 4)
+2026-02-25 22:50:11 | INFO | SQL DetalleOrden: (60123, 4)
+2026-02-25 22:50:11 | INFO | Iniciando transacción...
+2026-02-25 22:50:11 | INFO | DELETE FROM dbo.DetalleOrden ...
+2026-02-25 22:50:11 | INFO | DELETE FROM dbo.Orden ...
+2026-02-25 22:50:11 | INFO | DELETE FROM dbo.Producto ...
+2026-02-25 22:50:11 | INFO | DELETE FROM dbo.Cliente ...
+2026-02-25 22:50:11 | INFO | DELETE FROM dbo.Cities ...
+2026-02-25 22:50:11 | INFO | DELETE FROM dbo.Countries ...
+2026-02-25 22:50:11 | INFO | DELETE FROM dbo.Categories ...
+2026-02-25 22:50:11 | INFO | DELETE FROM dbo.OrderStatus ...
+2026-02-25 22:50:11 | INFO | Countries: insertadas 243 filas.
+2026-02-25 22:50:12 | INFO | Cities: insertadas 4997 filas.
+2026-02-25 22:50:12 | INFO | Categories: insertadas 7 filas.
+2026-02-25 22:50:12 | INFO | OrderStatus: insertadas 4 filas.
+2026-02-25 22:50:12 | ERROR | Error en LOAD. Se hizo ROLLBACK: ('String data, right truncation: length 38 buffer 30', 'HY000')
+Traceback (most recent call last):
+  File "C:\Users\johan\Desktop\etl_Analisis_Ventas\main.py", line 110, in main
+    insert_customers(conn, customers_sql, logger)
+  File "C:\Users\johan\Desktop\etl_Analisis_Ventas\etl\load.py", line 52, in insert_customers
+    return _bulk_insert(conn, sql, rows, logger, "Cliente")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\johan\Desktop\etl_Analisis_Ventas\etl\load.py", line 122, in _bulk_insert
+    cur.executemany(sql, clean_rows)
+pyodbc.ProgrammingError: ('String data, right truncation: length 38 buffer 30', 'HY000')
+2026-02-25 22:50:12 | INFO | === ETL Analisis_Ventas: FIN ===
+2026-02-25 22:53:24 | INFO | === ETL Analisis_Ventas: INICIO ===
+2026-02-25 22:53:24 | INFO | Server: JOHAN0901 | DB: Analisis_Ventas
+2026-02-25 22:53:24 | INFO | Conexión OK. DB actual: Analisis_Ventas
+2026-02-25 22:53:24 | INFO | RAW customers: (5000, 7)
+2026-02-25 22:53:24 | INFO | RAW products: (2000, 5)
+2026-02-25 22:53:24 | INFO | RAW orders: (20000, 4)
+2026-02-25 22:53:24 | INFO | RAW order_details: (60161, 4)
+2026-02-25 22:53:25 | INFO | DIM Countries: (243, 2)
+2026-02-25 22:53:25 | INFO | DIM Cities: (4997, 3)
+2026-02-25 22:53:25 | INFO | DIM Categories: (7, 2)
+2026-02-25 22:53:25 | INFO | DIM OrderStatus: (4, 2)
+2026-02-25 22:53:25 | INFO | SQL Cliente: (5000, 6)
+2026-02-25 22:53:25 | INFO | SQL Producto: (2000, 5)
+2026-02-25 22:53:25 | INFO | SQL Orden: (20000, 4)
+2026-02-25 22:53:25 | INFO | SQL DetalleOrden: (60123, 4)
+2026-02-25 22:53:25 | INFO | Iniciando transacción...
+2026-02-25 22:53:25 | INFO | DELETE FROM dbo.DetalleOrden ...
+2026-02-25 22:53:25 | INFO | DELETE FROM dbo.Orden ...
+2026-02-25 22:53:25 | INFO | DELETE FROM dbo.Producto ...
+2026-02-25 22:53:25 | INFO | DELETE FROM dbo.Cliente ...
+2026-02-25 22:53:25 | INFO | DELETE FROM dbo.Cities ...
+2026-02-25 22:53:25 | INFO | DELETE FROM dbo.Countries ...
+2026-02-25 22:53:25 | INFO | DELETE FROM dbo.Categories ...
+2026-02-25 22:53:25 | INFO | DELETE FROM dbo.OrderStatus ...
+2026-02-25 22:53:25 | INFO | Countries: insertadas 243 filas.
+2026-02-25 22:53:25 | INFO | Cities: insertadas 4997 filas.
+2026-02-25 22:53:25 | INFO | Categories: insertadas 7 filas.
+2026-02-25 22:53:25 | INFO | OrderStatus: insertadas 4 filas.
+2026-02-25 22:53:25 | INFO | Cliente: insertadas 5000 filas.
+2026-02-25 22:53:25 | INFO | Producto: insertadas 2000 filas.
+2026-02-25 22:53:26 | INFO | Orden: insertadas 20000 filas.
+2026-02-25 22:53:27 | INFO | DetalleOrden: insertadas 60123 filas.
+2026-02-25 22:53:27 | INFO | COMMIT OK 
+2026-02-25 22:53:27 | INFO | === CONTEO DE REGISTROS POR TABLA ===
+2026-02-25 22:53:27 | INFO | Countries: 243
+2026-02-25 22:53:27 | INFO | Cities: 4997
+2026-02-25 22:53:27 | INFO | Categories: 7
+2026-02-25 22:53:27 | INFO | OrderStatus: 4
+2026-02-25 22:53:27 | INFO | Cliente: 5000
+2026-02-25 22:53:27 | INFO | Producto: 2000
+2026-02-25 22:53:27 | INFO | Orden: 20000
+2026-02-25 22:53:27 | INFO | DetalleOrden: 60123
+2026-02-25 22:53:27 | INFO | RESULT SET (Countries) -> SELECT TOP 10 * FROM dbo.Countries ORDER BY CountryID;
+2026-02-25 22:53:27 | INFO | Countries: (1, 'Afghanistan')
+2026-02-25 22:53:27 | INFO | Countries: (2, 'Albania')
+2026-02-25 22:53:27 | INFO | Countries: (3, 'Algeria')
+2026-02-25 22:53:27 | INFO | Countries: (4, 'American Samoa')
+2026-02-25 22:53:27 | INFO | Countries: (5, 'Andorra')
+2026-02-25 22:53:27 | INFO | Countries: (6, 'Angola')
+2026-02-25 22:53:27 | INFO | Countries: (7, 'Anguilla')
+2026-02-25 22:53:27 | INFO | Countries: (8, 'Antarctica (the territory South of 60 deg S)')
+2026-02-25 22:53:27 | INFO | Countries: (9, 'Antigua and Barbuda')
+2026-02-25 22:53:27 | INFO | Countries: (10, 'Argentina')
+2026-02-25 22:53:27 | INFO | RESULT SET (Cities) -> SELECT TOP 10 * FROM dbo.Cities ORDER BY CityID;
+2026-02-25 22:53:27 | INFO | Cities: (1, 'Aaronland', 188)
+2026-02-25 22:53:27 | INFO | Cities: (2, 'Aaronmouth', 101)
+2026-02-25 22:53:27 | INFO | Cities: (3, 'Aaronmouth', 109)
+2026-02-25 22:53:27 | INFO | Cities: (4, 'Aaronshire', 1)
+2026-02-25 22:53:27 | INFO | Cities: (5, 'Abbottland', 219)
+2026-02-25 22:53:27 | INFO | Cities: (6, 'Abigailport', 151)
+2026-02-25 22:53:27 | INFO | Cities: (7, 'Acostaport', 148)
+2026-02-25 22:53:27 | INFO | Cities: (8, 'Adamchester', 6)
+2026-02-25 22:53:27 | INFO | Cities: (9, 'Adamchester', 157)
+2026-02-25 22:53:27 | INFO | Cities: (10, 'Adamfort', 197)
+2026-02-25 22:53:27 | INFO | RESULT SET (Categories) -> SELECT TOP 10 * FROM dbo.Categories ORDER BY CategoryID;
+2026-02-25 22:53:27 | INFO | Categories: (1, 'Books')
+2026-02-25 22:53:27 | INFO | Categories: (2, 'Clothing')
+2026-02-25 22:53:27 | INFO | Categories: (3, 'Electronics')
+2026-02-25 22:53:27 | INFO | Categories: (4, 'Food')
+2026-02-25 22:53:27 | INFO | Categories: (5, 'Home')
+2026-02-25 22:53:27 | INFO | Categories: (6, 'Sports')
+2026-02-25 22:53:27 | INFO | Categories: (7, 'Toys')
+2026-02-25 22:53:27 | INFO | RESULT SET (OrderStatus) -> SELECT TOP 10 * FROM dbo.OrderStatus ORDER BY StatusID;
+2026-02-25 22:53:27 | INFO | OrderStatus: (1, 'Cancelled')
+2026-02-25 22:53:27 | INFO | OrderStatus: (2, 'Delivered')
+2026-02-25 22:53:27 | INFO | OrderStatus: (3, 'Pending')
+2026-02-25 22:53:27 | INFO | OrderStatus: (4, 'Shipped')
+2026-02-25 22:53:27 | INFO | RESULT SET (Cliente) -> SELECT TOP 10 * FROM dbo.Cliente ORDER BY CustomerID;
+2026-02-25 22:53:27 | INFO | Cliente: (1, 'Noah', 'Mccullough', 'kcruz@hotmail.com', '+1-216-864-8880', 3297)
+2026-02-25 22:53:27 | INFO | Cliente: (2, 'Felicia', 'Gonzalez', 'cwright@hotmail.com', '+1-227-124-1355', 1911)
+2026-02-25 22:53:27 | INFO | Cliente: (3, 'Carolyn', 'Powers', 'lisariley@hotmail.com', '469.562.8467x54', 4875)
+2026-02-25 22:53:27 | INFO | Cliente: (4, 'Audrey', 'Scott', 'shawn13@schaefer-roberson.com', '001-923-153-209', 4673)
+2026-02-25 22:53:27 | INFO | Cliente: (5, 'Anthony', 'Johnson', 'whitemary@norton.biz', '237-105-4803x09', 1327)
+2026-02-25 22:53:27 | INFO | Cliente: (6, 'Randall', 'Espinoza', 'vthompson@santiago.com', '001-117-314-126', 2482)
+2026-02-25 22:53:27 | INFO | Cliente: (7, 'Jorge', 'Allen', 'snyderjonathan@gmail.com', '423-071-6643x80', 1643)
+2026-02-25 22:53:27 | INFO | Cliente: (8, 'Melissa', 'Matthews', 'nicholas30@reeves.com', '142.743.1237x40', 4269)
+2026-02-25 22:53:27 | INFO | Cliente: (9, 'Brandon', 'Adkins', 'oharmon@taylor.com', '203.141.5493', 1044)
+2026-02-25 22:53:27 | INFO | Cliente: (10, 'Jessica', 'Obrien', 'jacqueline46@fletcher-miller.info', '(015)660-7486', 4518)
+2026-02-25 22:53:27 | INFO | RESULT SET (Producto) -> SELECT TOP 10 * FROM dbo.Producto ORDER BY ProductID;
+2026-02-25 22:53:27 | INFO | Producto: (1, 'Statement', Decimal('875.39'), 117, 6)
+2026-02-25 22:53:27 | INFO | Producto: (2, 'Very', Decimal('228.13'), 494, 1)
+2026-02-25 22:53:27 | INFO | Producto: (3, 'Good', Decimal('90.81'), 349, 3)
+2026-02-25 22:53:27 | INFO | Producto: (4, 'Guy', Decimal('667.84'), 217, 4)
+2026-02-25 22:53:27 | INFO | Producto: (5, 'Especially', Decimal('706.78'), 341, 5)
+2026-02-25 22:53:27 | INFO | Producto: (6, 'Letter', Decimal('18.73'), 494, 6)
+2026-02-25 22:53:27 | INFO | Producto: (7, 'Save', Decimal('716.15'), 44, 2)
+2026-02-25 22:53:27 | INFO | Producto: (8, 'I', Decimal('925.96'), 370, 3)
+2026-02-25 22:53:27 | INFO | Producto: (9, 'Cost', Decimal('894.85'), 92, 5)
+2026-02-25 22:53:27 | INFO | Producto: (10, 'Police', Decimal('470.08'), 108, 4)
+2026-02-25 22:53:27 | INFO | RESULT SET (Orden) -> SELECT TOP 10 * FROM dbo.Orden ORDER BY OrdenID;
+2026-02-25 22:53:27 | INFO | Orden: (1, 348, datetime.date(2024, 11, 15), 4)
+2026-02-25 22:53:27 | INFO | Orden: (2, 4744, datetime.date(2025, 3, 22), 4)
+2026-02-25 22:53:27 | INFO | Orden: (3, 1368, datetime.date(2024, 10, 5), 1)
+2026-02-25 22:53:27 | INFO | Orden: (4, 1966, datetime.date(2024, 7, 20), 2)
+2026-02-25 22:53:27 | INFO | Orden: (5, 4387, datetime.date(2024, 6, 28), 4)
+2026-02-25 22:53:27 | INFO | Orden: (6, 580, datetime.date(2024, 8, 14), 2)
+2026-02-25 22:53:27 | INFO | Orden: (7, 2806, datetime.date(2024, 10, 15), 2)
+2026-02-25 22:53:27 | INFO | Orden: (8, 4446, datetime.date(2024, 11, 22), 1)
+2026-02-25 22:53:27 | INFO | Orden: (9, 3277, datetime.date(2023, 9, 29), 1)
+2026-02-25 22:53:27 | INFO | Orden: (10, 3374, datetime.date(2024, 5, 4), 4)
+2026-02-25 22:53:27 | INFO | RESULT SET (DetalleOrden) -> SELECT TOP 10 * FROM dbo.DetalleOrden ORDER BY OrderID, ProductID;
+2026-02-25 22:53:27 | INFO | DetalleOrden: (1, 885, 1, Decimal('677.18'))
+2026-02-25 22:53:27 | INFO | DetalleOrden: (1, 1937, 6, Decimal('965.22'))
+2026-02-25 22:53:27 | INFO | DetalleOrden: (2, 68, 2, Decimal('500.56'))
+2026-02-25 22:53:27 | INFO | DetalleOrden: (2, 1550, 7, Decimal('4823.14'))
+2026-02-25 22:53:27 | INFO | DetalleOrden: (3, 4, 8, Decimal('5342.72'))
+2026-02-25 22:53:27 | INFO | DetalleOrden: (3, 78, 1, Decimal('905.31'))
+2026-02-25 22:53:27 | INFO | DetalleOrden: (4, 485, 1, Decimal('850.42'))
+2026-02-25 22:53:27 | INFO | DetalleOrden: (4, 1256, 7, Decimal('1398.81'))
+2026-02-25 22:53:27 | INFO | DetalleOrden: (5, 1400, 8, Decimal('5135.60'))
+2026-02-25 22:53:27 | INFO | DetalleOrden: (6, 1764, 8, Decimal('5205.92'))
+2026-02-25 22:53:27 | INFO | === ETL Analisis_Ventas: FIN ===
